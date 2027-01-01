@@ -64,17 +64,24 @@ public class RecipeScreen extends Screen {
 		this.old = old;
 		arrows = List.of(
 			new SizedButtonWidget(x + 2, y - 18, 12, 12, 0, 0,
-				() -> tabs.size() > tabPageSize, w -> setPage(tabPage - 1, tab, page)),
+				() -> tabs.size() > tabPageSize && (!EmiConfig.disableRecipeScreenWrapping || tabPage > 0),
+				w -> setPage(tabPage - 1, tab, page)),
 			new SizedButtonWidget(x + backgroundWidth - 14, y - 18, 12, 12, 12, 0,
-				() -> tabs.size() > tabPageSize, w -> setPage(tabPage + 1, tab, page)),
+				() -> tabs.size() > tabPageSize && (!EmiConfig.disableRecipeScreenWrapping || tabPage < (tabs.size() - 1) / tabPageSize),
+				w -> setPage(tabPage + 1, tab, page)),
 			new SizedButtonWidget(x + 5, y + 5, 12, 12, 0, 0,
-				() -> tabs.size() > 1, w -> setPage(tabPage, tab - 1, 0)),
+				() -> tabs.size() > 1 && (!EmiConfig.disableRecipeScreenWrapping || tab > 0),
+				w -> setPage(tabPage, tab - 1, 0)),
 			new SizedButtonWidget(x + backgroundWidth - 17, y + 5, 12, 12, 12, 0,
-				() -> tabs.size() > 1, w -> setPage(tabPage, tab + 1, 0)),
+				() -> tabs.size() > 1 && (!EmiConfig.disableRecipeScreenWrapping || tab < tabs.size() - 1),
+				w -> setPage(tabPage, tab + 1, 0)),
 			new SizedButtonWidget(x + 5, y + 18, 12, 12, 0, 0,
-				() -> tabs.get(tab).getPageCount() > 1, w -> setPage(tabPage, tab, page - 1)),
+				() -> !tabs.isEmpty() && tabs.get(tab).getPageCount() > 1 && (!EmiConfig.disableRecipeScreenWrapping || page > 0),
+				w -> setPage(tabPage, tab, page - 1)),
 			new SizedButtonWidget(x + backgroundWidth - 17, y + 18, 12, 12, 12, 0,
-				() -> tabs.get(tab).getPageCount() > 1, w -> setPage(tabPage, tab, page + 1))
+				() -> !tabs.isEmpty() && tabs.get(tab).getPageCount() > 1
+					&& (!EmiConfig.disableRecipeScreenWrapping || page < tabs.get(tab).getPageCount() - 1),
+				w -> setPage(tabPage, tab, page + 1))
 		);
 		resolve = null;
 		this.recipes = recipes;
@@ -364,13 +371,14 @@ public class RecipeScreen extends Screen {
 			return;
 		}
 		boolean snapTabPage = tp == tabPage && t != tab;
-		tab = wrap(t, tabs.size());
+		tab = EmiConfig.disableRecipeScreenWrapping ? clamp(t, tabs.size()) : wrap(t, tabs.size());
 		if (snapTabPage) {
 			tp = (tab) / tabPageSize;
 		}
-		tabPage = wrap(tp, (tabs.size() - 1) / tabPageSize + 1);
+		tabPage = EmiConfig.disableRecipeScreenWrapping
+			? clamp(tp, (tabs.size() - 1) / tabPageSize + 1) : wrap(tp, (tabs.size() - 1) / tabPageSize + 1);
 		RecipeTab tab = tabs.get(this.tab);
-		page = wrap(p, tab.getPageCount());
+		page = EmiConfig.disableRecipeScreenWrapping ? clamp(p, tab.getPageCount()) : wrap(p, tab.getPageCount());
 		if (page < tab.getPageCount()) {
 			int width = Math.max(minimumWidth - 16, tab.getWidth());
 			setRecipePageWidth(width + 16);
@@ -397,6 +405,10 @@ public class RecipeScreen extends Screen {
 			resolutionButton.x = bounds.x();
 			resolutionButton.y = bounds.y();
 		}
+	}
+
+	private static int clamp(int value, int size) {
+		return Math.max(0, Math.min(value, size - 1));
 	}
 
 	public int wrap(int value, int size) {

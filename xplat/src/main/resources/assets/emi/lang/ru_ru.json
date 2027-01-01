@@ -162,6 +162,7 @@
   "config.emi.ui.minimum_recipe_screen_width": "Минимальная ширина окна",
   "config.emi.ui.vertical_margin": "Вертикальный отступ",
   "config.emi.ui.workstation_location": "Расположение рабочих станций",
+  "config.emi.ui.disable_recipe_screen_wrapping": "Отключить циклическую навигацию",
   "config.emi.ui.miscraft_prevention": "Предотвращение случайных крафтов",
   "config.emi.ui.fluid_unit": "Единицы измерения жидкостей",
   "config.emi.ui.show_cost_per_batch": "Показывать цену за несколько",
