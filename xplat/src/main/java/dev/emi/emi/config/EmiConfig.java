@@ -167,6 +167,10 @@ public class EmiConfig {
 	@ConfigValue("ui.workstation-location")
 	public static SidebarSide workstationLocation = SidebarSide.BOTTOM;
 
+	@Comment("Whether recipe pages, category tabs, and tab pages stop at the first and last entries instead of wrapping around.")
+	@ConfigValue("ui.disable-recipe-screen-wrapping")
+	public static boolean disableRecipeScreenWrapping = false;
+
 	@ConfigGroupEnd()
 	@Comment("Display cost per batch when hovering a recipe output")
 	@ConfigValue("ui.show-cost-per-batch")

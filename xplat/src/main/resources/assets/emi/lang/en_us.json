@@ -161,6 +161,7 @@
   "config.emi.ui.minimum_recipe_screen_width": "Minimum Recipe Screen Width",
   "config.emi.ui.vertical_margin": "Recipe Screen Vertical Margin",
   "config.emi.ui.workstation_location": "Workstation Location",
+  "config.emi.ui.disable_recipe_screen_wrapping": "Disable Recipe Screen Wrapping",
   "config.emi.ui.miscraft_prevention": "Miscraft Prevention",
   "config.emi.ui.fluid_unit": "Fluid Unit",
   "config.emi.ui.show_cost_per_batch": "Show Cost Per Batch",
